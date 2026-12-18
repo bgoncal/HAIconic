@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      # The package draws with UIKit, so it is tested in an iOS simulator. The snapshot references are
+      # recorded on the simulator the Home Assistant iOS app's CI pins (iPhone 17, iOS 27.0), where they
+      # are checked; here they are left out, since another simulator draws text slightly differently.
+      - name: Test
+        run: |
+          device=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+[^(]*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}')
+          xcodebuild test -scheme HAIconic -destination "platform=iOS Simulator,id=$device" \
+            -skip-testing:HAIconicTests/IconSnapshotTests -parallel-testing-enabled NO
