@@ -1,0 +1,55 @@
+name: Update Material Design Icons
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly. Checks for a newer MaterialDesignIcons release; if there is one it
+    # bumps the pinned version, regenerates the font and the list of icons, and opens a PR.
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  update_icons:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.x'
+
+      - name: Install SwiftGen
+        run: brew install swiftgen
+
+      - name: Bump Material Design Icons to latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./Scripts/BuildMaterialDesignIconsFont.sh --bump
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          VERSION=$(sed -n 's/^MDI_VERSION=//p' Scripts/BuildMaterialDesignIconsFont.sh)
+          git add Scripts/BuildMaterialDesignIconsFont.sh
+          git add Scripts/MaterialDesignIcons.json
+          git add Sources/Resources/MaterialDesignIcons.ttf
+          git add Sources/MaterialDesignIcons.swift
+          if ! git diff --cached --quiet; then
+            git commit -m "Bump MaterialDesignIcons to $VERSION"
+          fi
+          git checkout -- .
+          git clean -xfd
+          echo "pr_title=$(git log -1 --pretty='%s')" >> "$GITHUB_OUTPUT"
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1  # v8.1.3
+        with:
+          base: main
+          branch: create-pull-request/bump_material_design_icons
+          title: ${{ steps.commit.outputs.pr_title }}
+          body: "Automatically created by ${{ github.actor }}."

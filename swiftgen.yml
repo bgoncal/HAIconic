@@ -1,0 +1,9 @@
+# The typed list of every Material Design icon, from the manifest Scripts/BuildMaterialDesignIconsFont.sh writes.
+json:
+  inputs:
+    - Scripts/MaterialDesignIcons.json
+  outputs:
+    templatePath: Scripts/icons.stencil
+    output: Sources/MaterialDesignIcons.swift
+    params:
+      publicAccess: true
