@@ -1,4 +1,4 @@
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The demo's two tabs, the icon browser and the brand icons, sharing one icon style.

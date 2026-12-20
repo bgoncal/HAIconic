@@ -1,4 +1,4 @@
-import HAIconic
+import HAIconicKit
 import Testing
 
 /// Finding an icon by the name the server sends, after the app has turned it into the font's

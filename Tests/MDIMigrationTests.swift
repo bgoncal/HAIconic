@@ -1,4 +1,4 @@
-@testable import HAIconic
+@testable import HAIconicKit
 import Testing
 
 /// Icon names written for an older Material Design Icons, moved to the names the bundled font uses.

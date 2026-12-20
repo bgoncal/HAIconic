@@ -1,4 +1,4 @@
-@testable import HAIconic
+@testable import HAIconicKit
 import Testing
 import UIKit
 

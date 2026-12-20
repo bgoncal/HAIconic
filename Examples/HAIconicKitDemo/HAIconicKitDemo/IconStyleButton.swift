@@ -1,4 +1,4 @@
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The toolbar button that opens the size and colour controls.

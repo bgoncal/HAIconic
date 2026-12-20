@@ -1,4 +1,4 @@
-import HAIconic
+import HAIconicKit
 import SwiftUI
 
 /// The size and colour controls, opened from the toolbar of either tab.

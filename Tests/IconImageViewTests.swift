@@ -1,5 +1,5 @@
 #if os(iOS)
-import HAIconic
+import HAIconicKit
 import Testing
 import UIKit
 

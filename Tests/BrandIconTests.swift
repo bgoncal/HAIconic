@@ -1,5 +1,5 @@
 import CoreGraphics
-import HAIconic
+import HAIconicKit
 import Testing
 import UIKit
 

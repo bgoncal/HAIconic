@@ -1,4 +1,4 @@
-import HAIconic
+import HAIconicKit
 import SwiftUI
 import UIKit
 

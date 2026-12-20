@@ -1,5 +1,5 @@
 import CoreGraphics
-import HAIconic
+import HAIconicKit
 import Testing
 
 /// Reading the `d` of the brand logos' SVG paths.

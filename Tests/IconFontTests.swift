@@ -1,5 +1,5 @@
 import CoreText
-import HAIconic
+import HAIconicKit
 import Testing
 import UIKit
 

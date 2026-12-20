@@ -1,6 +1,6 @@
-# HAIconicDemo
+# HAIconicKitDemo
 
-A small iOS app that shows what HAIconic draws. It needs no server.
+A small iOS app that shows what HAIconicKit draws. It needs no server.
 
 - **Icons**: every Material Design icon in the bundled font, with the name the font uses
   (`weather_sunny`) and the name the frontend writes (`mdi:weather-sunny`). Search with either
@@ -18,17 +18,17 @@ The Xcode project is generated from `project.yml` with [XcodeGen](https://github
 and references the package by its path (`../..`), so changes to the package show up straight away.
 
 ```bash
-cd Examples/HAIconicDemo
+cd Examples/HAIconicKitDemo
 xcodegen generate   # only after changing project.yml
-open HAIconicDemo.xcodeproj
+open HAIconicKitDemo.xcodeproj
 ```
 
-Run the `HAIconicDemo` scheme on any iOS 16.4 or later simulator. No signing team is needed.
+Run the `HAIconicKitDemo` scheme on any iOS 16.4 or later simulator. No signing team is needed.
 
 From the command line:
 
 ```sh
-xcodebuild build -project HAIconicDemo.xcodeproj -scheme HAIconicDemo \
+xcodebuild build -project HAIconicKitDemo.xcodeproj -scheme HAIconicKitDemo \
   -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 

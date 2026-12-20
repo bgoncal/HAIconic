@@ -38,5 +38,5 @@ jobs:
 
       - name: Test
         run: |
-          xcodebuild test -scheme HAIconic -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
+          xcodebuild test -scheme HAIconicKit -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
             -parallel-testing-enabled NO -skipPackagePluginValidation -skipMacroValidation

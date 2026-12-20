@@ -70,7 +70,7 @@ else
 	if [ -n "$LATEST" ] && [ "$LATEST" != "$MDI_VERSION" ]; then
 		echo "A newer version ($LATEST) is available; run with --bump to update."
 	fi
-	# The font HAIconic bundles has to match too, otherwise a stale copy there
+	# The font HAIconicKit bundles has to match too, otherwise a stale copy there
 	# survives every run that finds the artifacts in this directory intact.
 	if [[ \
 			-f MaterialDesignIcons.ttf && \

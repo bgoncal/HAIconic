@@ -1,4 +1,4 @@
-# HAIconic
+# HAIconicKit
 
 The icons of the Home Assistant frontend for UIKit and SwiftUI: the
 [Material Design Icons](https://pictogrammers.com/library/mdi/) font the frontend draws its `mdi:`
@@ -7,7 +7,12 @@ bundles itself, and the drawing of either into an image.
 
 It started as [home-assistant/Iconic](https://github.com/home-assistant/Iconic). It has no
 dependencies and knows nothing about the app: no `Current`, no server, no SwiftUI views. It builds
-for iOS 16 and watchOS 9; `IconImageView` and the settings icon are iOS only.
+for iOS 16 and watchOS 9; `IconImageView` and the settings icon are iOS only. Used by the
+[Home Assistant app for Apple platforms](https://github.com/home-assistant/iOS) and developed here.
+
+```swift
+.package(url: "https://github.com/bgoncal/HAIconicKit.git", from: "0.2.0")
+```
 
 ```swift
 MaterialDesignIcons.register()                                      // once, before drawing
@@ -27,9 +32,10 @@ MDIMigration.migrate(icon: "account_card_details")                  // "card_acc
 - `MaterialDesignIcons` (`Sources/MaterialDesignIcons.swift`): one static value per icon, named with
   an `Icon` suffix (`.lightbulbIcon`), `allCases`, and `init(named:)`, which finds an icon by the
   font's name in any case and falls back to the first icon, or to the `fallback` given. The file is
-  generated from the font's metadata by `.github/workflows/update_material_design_icons.yml` in the
-  app's repository, together with `Sources/Resources/MaterialDesignIcons.ttf`; do not edit either by
-  hand.
+  generated from the font's metadata by `Scripts/BuildMaterialDesignIconsFont.sh` (run weekly by
+  `.github/workflows/update_material_design_icons.yml`), together with
+  `Sources/Resources/MaterialDesignIcons.ttf`; do not edit either by hand. `BrandIcon.swift` comes
+  from `Scripts/BuildBrandIcons.py` the same way.
 - `IconDrawable`: what an icon font can do. Registering the font with Core Text, the font at a
   size, the glyph as an attributed string, and the glyph as an image at a size, colour and insets.
   `settingsIcon(for:)` draws the 24 point template image of a settings row.
@@ -51,8 +57,7 @@ and the frontend write `mdi:weather-partly-cloudy`; dropping the prefix (`mdi:`,
 ## Tests
 
 ```bash
-cd Sources/HAIconic
-xcodebuild test -scheme HAIconic -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0'
+xcodebuild test -scheme HAIconicKit -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0'
 ```
 
 `swift test` does not work: the package needs UIKit, so the tests run in an iOS simulator.
@@ -65,12 +70,12 @@ comments); it fails when another entry breaks, and when one of those is fixed.
 
 `IconSnapshotTests` draws a grid of icons, sizes, colours, insets, the brand icons, settings icons
 and image views into `Tests/__Snapshots__`. The references were recorded on an iPhone 17 simulator
-running iOS 27.0, the one the app's CI uses (`fastlane/lanes/testing.rb`); other devices and OS
+running iOS 27.0, the one CI uses (`.github/workflows/ci.yml`); other devices and OS
 versions rasterize glyphs slightly differently. After a deliberate change, re-record on that
 simulator and review the new images:
 
 ```bash
-TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild test -scheme HAIconic \
+TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild test -scheme HAIconicKit \
   -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0'
 ```
 
@@ -79,5 +84,5 @@ then run the tests again without the variable to confirm them. In Xcode, set
 
 ## Demo
 
-`Examples/HAIconicDemo` is an app to browse and search every icon, copy its name, and see the
+`Examples/HAIconicKitDemo` is an app to browse and search every icon, copy its name, and see the
 brand icons, at a size and colour of your choice. See its README.

@@ -5,13 +5,13 @@ import PackageDescription
 /// as a `MaterialDesignIcons` value, the few brand logos the frontend bundles itself, and the drawing
 /// of either into an image. UIKit only, so the app, its extensions and the watch can all use it.
 let package = Package(
-    name: "HAIconic",
+    name: "HAIconicKit",
     platforms: [
         .iOS(.v16),
         .watchOS(.v9),
     ],
     products: [
-        .library(name: "HAIconic", targets: ["HAIconic"]),
+        .library(name: "HAIconicKit", targets: ["HAIconicKit"]),
     ],
     dependencies: [
         // Test-only: the snapshot references. Pinned exactly so a minor release changing how images
@@ -20,16 +20,16 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "HAIconic",
+            name: "HAIconicKit",
             path: "Sources",
             resources: [
                 .copy("Resources/MaterialDesignIcons.ttf"),
             ]
         ),
         .testTarget(
-            name: "HAIconicTests",
+            name: "HAIconicKitTests",
             dependencies: [
-                "HAIconic",
+                "HAIconicKit",
                 .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
             ],
             path: "Tests",
