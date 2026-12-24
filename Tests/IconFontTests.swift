@@ -50,6 +50,17 @@ struct IconFontTests {
         #expect(missing.map(\.name).isEmpty)
     }
 
+    /// Material Design Icons has the logo from before 2023, which is wider than it is tall. The font has
+    /// the frontend's in its place, see `Scripts/ReplaceHomeAssistantGlyph.py`.
+    @Test func theHomeAssistantIconIsTheFrontendsLogo() {
+        let font = CTFontCreateWithName(MaterialDesignIcons.familyName as CFString, 24, nil)
+        var glyph = Self.glyph(for: .homeAssistantIcon)
+        let box = CTFontGetBoundingRectsForGlyphs(font, .horizontal, &glyph, nil, 1)
+        #expect(abs(box.minX - 2) < 0.1)
+        #expect(abs(box.width - 20.35) < 0.1)
+        #expect(abs(box.height - 20.67) < 0.1)
+    }
+
     @Test func aCharacterOutsideTheIconsHasNoGlyph() {
         let font = CTFontCreateWithName(MaterialDesignIcons.familyName as CFString, 24, nil)
         var characters = Array("\u{F0000}".utf16)

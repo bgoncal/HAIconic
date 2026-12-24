@@ -9,6 +9,8 @@ writes a Swift enum holding the path data so the app can draw the same logos.
 
 Only the data lives in the generated file. Turning a path into an image is hand
 written in ``BrandIcon+Image.swift``, and the grammar is parsed by ``SVGPath``.
+``home-assistant`` is in the map too, but Material Design Icons has an icon by that
+name, so ``ReplaceHomeAssistantGlyph.py`` puts the frontend's logo in the font instead.
 An icon whose path uses a command ``SVGPath`` does not support is left out and
 named in the generated header, so it shows up in review instead of rendering
 blank.
@@ -35,6 +37,9 @@ OUTPUT_PATH = REPO_ROOT / "Sources/BrandIcon.swift"
 
 # The commands SVGPath understands; an icon using anything else is skipped.
 SUPPORTED_COMMANDS = set("MLHVCZmlhvcz")
+
+# Icons the font has the frontend's drawing of, see ReplaceHomeAssistantGlyph.py.
+IN_FONT = {"home-assistant"}
 
 CUSTOM_ICONS_MARKER = "const CUSTOM_ICONS"
 # `"music-assistant": () => import("../resources/music-assistant-logo-svg").then((mod) => mod.mdiMusicAssistant),`
@@ -102,6 +107,9 @@ def render(icons: "list[tuple[str, str]]", skipped: "list[tuple[str, str]]", sou
         f"//   {source}/{ICON_COMPONENT_PATH}",
         "//",
         "// Regenerate with: Scripts/BuildBrandIcons.py",
+        "//",
+        "// Left out because the font has the frontend's drawing of them (Scripts/ReplaceHomeAssistantGlyph.py):",
+        *(f"//   {name}" for name in sorted(IN_FONT)),
     ]
     if skipped:
         lines.append("//")
@@ -157,6 +165,8 @@ def main(argv: "list[str]") -> int:
     icons: list[tuple[str, str]] = []
     skipped: list[tuple[str, str]] = []
     for name, module, export in entries:
+        if name in IN_FONT:
+            continue
         data = path_data(args.source, module, export)
         unsupported = unsupported_commands(data)
         if unsupported:

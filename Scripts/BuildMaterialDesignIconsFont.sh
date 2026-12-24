@@ -114,6 +114,9 @@ mv meta.json MaterialDesignIcons-$MDI_VERSION.json
 echo "Changing font name..."
 python3 fontname-$FONT_RENAME_COMMIT.py MaterialDesignIcons MaterialDesignIcons-$MDI_VERSION.ttf
 
+echo "Replacing the Home Assistant logo with the frontend's..."
+python3 ReplaceHomeAssistantGlyph.py MaterialDesignIcons-$MDI_VERSION.ttf
+
 echo "Creating links..."
 ln -f MaterialDesignIcons-$MDI_VERSION.ttf MaterialDesignIcons.ttf
 ln -f MaterialDesignIcons-$MDI_VERSION.json MaterialDesignIcons.json

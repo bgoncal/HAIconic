@@ -6,8 +6,8 @@
 //
 // Regenerate with: Scripts/BuildBrandIcons.py
 //
-// Left out because SVGPath does not support every command they use:
-//   home-assistant (a)
+// Left out because the font has the frontend's drawing of them (Scripts/ReplaceHomeAssistantGlyph.py):
+//   home-assistant
 
 import Foundation
 
